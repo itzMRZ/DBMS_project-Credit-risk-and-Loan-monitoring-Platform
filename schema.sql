@@ -1,5 +1,5 @@
 -- USER TABLE
-CREATE TABLE User (
+CREATE TABLE `User` (
     user_id CHAR(16) PRIMARY KEY,
     username VARCHAR(50) UNIQUE NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
@@ -12,7 +12,7 @@ CREATE TABLE Admin (
     admin_id CHAR(16) PRIMARY KEY,
     user_id CHAR(16) NOT NULL,
     name VARCHAR(100),
-    FOREIGN KEY (user_id) REFERENCES User(user_id)
+    FOREIGN KEY (user_id) REFERENCES `User`(user_id)
 );
 
 -- BRANCH TABLE
@@ -33,7 +33,7 @@ CREATE TABLE Borrower (
     dob DATE,
     pan_no VARCHAR(20),
     branch_id INT,
-    FOREIGN KEY (user_id) REFERENCES User(user_id),
+    FOREIGN KEY (user_id) REFERENCES `User`(user_id),
     FOREIGN KEY (branch_id) REFERENCES Branch(branch_id)
 );
 
@@ -43,7 +43,7 @@ CREATE TABLE Staff (
     user_id CHAR(16) NOT NULL,
     name VARCHAR(100),
     branch_id INT,
-    FOREIGN KEY (user_id) REFERENCES User(user_id),
+    FOREIGN KEY (user_id) REFERENCES `User`(user_id),
     FOREIGN KEY (branch_id) REFERENCES Branch(branch_id)
 );
 
